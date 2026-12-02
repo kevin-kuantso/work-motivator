@@ -70,11 +70,13 @@ window.addEventListener('DOMContentLoaded', () => {
   const style = document.createElement('style');
   style.textContent = `
     html[data-desktop-widget] body { margin:0; min-width:0; overflow:auto; }
-    html[data-desktop-widget] .app-header, html[data-desktop-widget] .main-panel, html[data-desktop-widget] .float-controls, html[data-desktop-widget] #card-slot > :not(#status-card) { display:none !important; }
-    html[data-desktop-widget] .app, html[data-desktop-widget] .left-col, html[data-desktop-widget] #card-slot { display:block !important; width:auto !important; min-height:0 !important; padding:0 !important; }
+    html[data-desktop-widget] .app-header, html[data-desktop-widget] .main-panel, html[data-desktop-widget] .float-control, html[data-desktop-widget] #card-slot > :not(#status-card) { display:none !important; }
+    html[data-desktop-widget] .app, html[data-desktop-widget] .card-col, html[data-desktop-widget] #card-slot { display:block !important; width:auto !important; min-height:0 !important; padding:0 !important; }
     html[data-desktop-widget] #status-card { border-radius:0; min-height:0 !important; }
   `;
   document.head.append(style);
+  const card = document.querySelector('#status-card');
+  if (card) card.dataset.size = 'sm';
   const report = () => {
     const card = document.querySelector('#status-card');
     if (card) ipcRenderer.send('widget:measure', { width: Math.ceil(card.scrollWidth), height: Math.ceil(card.scrollHeight) });
