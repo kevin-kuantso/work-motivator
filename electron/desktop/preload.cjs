@@ -36,7 +36,7 @@ window.addEventListener('DOMContentLoaded', () => {
     // The native widget may be closed (or not exist after a relaunch).  In that
     // state, measure a small-card clone in the main renderer so its next open
     // and its main-page preview use the same natural content size.
-    const measureMainCard = ({ reason = 'measure', width } = {}) => {
+    const measureMainCard = ({ reason = 'measure', width, scale } = {}) => {
       const card = document.querySelector('#status-card');
       if (!card || !Number.isFinite(width) || width <= 0) return;
       const clone = card.cloneNode(true);
@@ -47,7 +47,7 @@ window.addEventListener('DOMContentLoaded', () => {
       document.body.append(clone);
       const measured = { width: Math.ceil(clone.scrollWidth), height: Math.ceil(Math.max(clone.getBoundingClientRect().height, clone.scrollHeight)) };
       clone.remove();
-      ipcRenderer.send('widget:measure', { measured, reason, scale: request.scale });
+      ipcRenderer.send('widget:measure', { measured, reason, scale });
     };
     ipcRenderer.on('desktop:measure-main-card', (_event, request) => measureMainCard(request));
     let lastChange = 0;
